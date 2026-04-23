@@ -14,7 +14,7 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5000/api/auth/register', {
+            await axios.post('https://lost-found-item-management-system-1-tem3.onrender.com/api/auth/register', {
                 name,
                 email,
                 password

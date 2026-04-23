@@ -20,8 +20,8 @@ const Dashboard = () => {
     const fetchItems = async (search = '') => {
         try {
             const url = search 
-                ? `http://localhost:5000/api/items/search?name=${search}`
-                : 'http://localhost:5000/api/items';
+                ? `https://lost-found-item-management-system-1-tem3.onrender.com/api/items/search?name=${search}`
+                : 'https://lost-found-item-management-system-1-tem3.onrender.com/api/items';
             const { data } = await axios.get(url);
             setItems(data);
         } catch (error) {
@@ -69,9 +69,9 @@ const Dashboard = () => {
             };
 
             if (editingId) {
-                await axios.put(`http://localhost:5000/api/items/${editingId}`, formData, config);
+                await axios.put(`https://lost-found-item-management-system-1-tem3.onrender.com/api/items/${editingId}`, formData, config);
             } else {
-                await axios.post('http://localhost:5000/api/items', formData, config);
+                await axios.post('https://lost-found-item-management-system-1-tem3.onrender.com/api/items', formData, config);
             }
 
             setShowModal(false);
@@ -87,7 +87,7 @@ const Dashboard = () => {
                 const config = {
                     headers: { Authorization: `Bearer ${user.token}` }
                 };
-                await axios.delete(`http://localhost:5000/api/items/${id}`, config);
+                await axios.delete(`https://lost-found-item-management-system-1-tem3.onrender.com/api/items/${id}`, config);
                 fetchItems(searchTerm);
             } catch (error) {
                 alert(error.response?.data?.message || 'Error deleting item');
